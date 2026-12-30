@@ -1,60 +1,92 @@
-# Pearson Regression Analyzer
+<div align="center">
+  <img src="public/favicon.svg" alt="Pearson Regression Analyzer mark" width="44" height="44" />
+  <h1>Pearson Regression Analyzer</h1>
+  <p><strong>Interactive correlation and linear regression workbench with statistical algorithms implemented from scratch in pure JavaScript.</strong><br/>Enter <code>(x, y)</code> points manually or upload a CSV dataset to compute means, sample standard deviations, Pearson's <code>r</code>, and the best-fit regression line plotted live with Recharts.</p>
 
-> I chose this project to demonstrate my ability to translate complex mathematical formulas into clean, algorithmic code from scratch, while also showcasing my skills in building modern, interactive frontend user interfaces.
+  <p>
+    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
+    <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 8" />
+    <img src="https://img.shields.io/badge/Charts-Recharts_3-22B5BF?style=flat-square" alt="Recharts 3" />
+    <img src="https://img.shields.io/badge/CSV-PapaParse-0F766E?style=flat-square" alt="PapaParse" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-525252?style=flat-square" alt="MIT License" /></a>
+  </p>
 
-## 🚀 About The Project
+  <p>
+    <a href="#features">Features</a> ·
+    <a href="#from-scratch-statistical-engine">Math Engine</a> ·
+    <a href="#quick-start">Quick Start</a> ·
+    <a href="#project-layout">Project Layout</a>
+  </p>
+</div>
 
-The Pearson Regression Analyzer is a modern, interactive web application that allows users to analyze the statistical correlation between continuous datasets. It calculates exactly how two variables relate to each other (e.g., Temperature vs. Sales) and instantly visualizes the data through an interactive scatter plot overlaid with a calculated line of best fit.
+---
 
-To demonstrate a strong foundation in computer science and mathematics, **all statistical computations were implemented entirely from scratch in pure JavaScript** without relying on external math libraries.
+## Features
 
-## ✨ Features
+- **Manual Coordinate Entry:** Add or remove `(x, y)` pairs interactively with real-number validation.
+- **Bulk CSV Import:** Upload `.csv` files with `x` and `y` header columns via PapaParse (`header: true`, `dynamicTyping: true`).
+- **Live Statistical Summary:** Computes $\bar{x}$, $\bar{y}$, sample standard deviations $s_x$ and $s_y$, and Pearson correlation coefficient $r$ as soon as `>= 2` points are present — handling zero-variance edge cases cleanly.
+- **Scatter Plot + Best-Fit Overlay:** Renders a responsive Recharts `ComposedChart` combining raw scatter points with the computed simple linear regression line ($\hat{y} = mx + b$).
+- **Plain-English Interpretation:** Classifies $|r|$ into *Strong* (`> 0.8`), *Moderate* (`> 0.5`), *Weak* (`> 0.3`), or *No correlation* with positive/negative direction.
 
-- **Manual Data Entry:** Instantly add `x` and `y` coordinates with built-in form validation.
-- **Bulk CSV Upload:** Easily parse and import massive datasets using `.csv` files.
-- **Real-Time Calculation:** Automatically computes Arithmetic Means, Standard Deviations, and the Pearson Correlation Coefficient as data changes.
-- **Dynamic Visualization:** Renders a responsive scatter plot and calculates the exact Linear Regression (Line of Best Fit) directly on the chart.
-- **Smart Interpretation:** Translates complex mathematical outputs into human-readable interpretations (e.g., "Strong Positive Correlation").
+---
 
-## 🛠️ Built With
+## From-Scratch Statistical Engine
 
-*   **Frontend Framework:** React (via Vite)
-*   **Styling:** Modern Vanilla CSS (Light Theme)
-*   **Charting:** Recharts
-*   **CSV Parsing:** PapaParse
+All statistical routines in [`src/mathUtils.js`](src/mathUtils.js) are written directly in vanilla JavaScript without calling external statistics packages at runtime:
 
-## 🧮 Mathematical Concepts Implemented From Scratch
+| Function | Formula / Behaviour |
+| :--- | :--- |
+| `mean(arr)` | Arithmetic mean $\bar{x} = \frac{1}{n}\sum x_i$ |
+| `standardDeviation(arr)` | Sample standard deviation using Bessel's correction ($n - 1$) |
+| `sampleCorrelation(xArr, yArr)` | Pearson's $r = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2 \sum (y_i - \bar{y})^2}}$, returning `NaN` when variance is `0` |
+| `linearRegression(points)` | Slope $m = r \cdot \frac{s_y}{s_x}$ and intercept $b = \bar{y} - m\bar{x}$ |
 
-This project translates the following mathematical concepts into algorithmic JavaScript functions:
+### Expected CSV Format
 
-1.  **[Arithmetic Mean](https://en.wikipedia.org/wiki/Arithmetic_mean)** - Used to find the central tendency of both the X and Y datasets.
-2.  **[Standard Deviation](https://en.wikipedia.org/wiki/Standard_deviation)** - Used to measure the amount of variation or dispersion within the datasets.
-3.  **[Pearson Correlation Coefficient (r)](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient)** - Used to measure the linear correlation between the two sets of data (outputs a value between -1 and 1).
-4.  **[Simple Linear Regression](https://en.wikipedia.org/wiki/Simple_linear_regression)** - Used to calculate the slope (`m`) and y-intercept (`b`) to draw the most accurate predictive line through the scatter plot.
+```csv
+x,y
+10,22.5
+20,39.1
+30,61.0
+```
 
-## 💻 Running Locally
+---
 
-To get a local copy up and running, follow these simple steps.
+## Quick Start
 
 ### Prerequisites
-*   Node.js installed on your machine.
+- **Node.js** `>= 20` and **npm**
 
-### Installation
+```bash
+git clone https://github.com/Rosander0/Pearson-Regression.git
+cd Pearson-Regression
+npm install
+npm run dev
+```
 
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/your_username/pearson-regression-app.git
-   ```
-2. Navigate into the project directory:
-   ```sh
-   cd pearson-regression-app
-   ```
-3. Install the required NPM packages:
-   ```sh
-   npm install
-   ```
-4. Start the development server:
-   ```sh
-   npm run dev
-   ```
-5. Open the provided `localhost` link in your browser to view the app!
+Open the local URL printed by Vite (typically `http://localhost:5173/`).
+
+### Available Scripts
+
+| Command | Action |
+| :--- | :--- |
+| `npm run dev` | Start Vite development server |
+| `npm run build` | Build production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint checks |
+
+---
+
+## Project Layout
+
+| Path | Responsibility |
+| :--- | :--- |
+| `src/mathUtils.js` | From-scratch implementations of mean, sample std dev, Pearson $r$, and simple linear regression |
+| `src/App.jsx` | Interactive dataset state, CSV upload handler, statistical interpretation, and Recharts `ComposedChart` |
+| `src/index.css`, `src/App.css` | Light-theme styling and responsive two-column grid |
+| `index.html`, `vite.config.js` | Vite entry point and build config |
+
+## License
+
+[MIT](LICENSE)
